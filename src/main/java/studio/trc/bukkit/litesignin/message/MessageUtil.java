@@ -258,7 +258,7 @@ public class MessageUtil
             List<MessageSection> sections = MessageEditor.parse(message, placeholders);
             sections.stream().forEach(section -> {
                 if (section.isPlaceholder()) {
-                    builder.append(placeholders.getOrDefault(section.getPlaceholder(), placeholders.entrySet().stream().collect(Collectors.toMap(key -> key.getKey().toLowerCase(), Map.Entry::getValue)).get(section.getPlaceholder().toLowerCase())));
+                    builder.append(getPlaceholderValue(placeholders, section.getPlaceholder()));
                 } else {
                     builder.append(section.getText().replace("/n", "\n"));
                 }
@@ -280,7 +280,7 @@ public class MessageUtil
             List<MessageSection> sections = MessageEditor.parse(message, placeholders);
             sections.stream().forEach(section -> {
                 if (section.isPlaceholder()) {
-                    builder.append(placeholders.getOrDefault(section.getPlaceholder(), placeholders.entrySet().stream().collect(Collectors.toMap(key -> key.getKey().toLowerCase(), Map.Entry::getValue)).get(section.getPlaceholder().toLowerCase())));
+                    builder.append(getPlaceholderValue(placeholders, section.getPlaceholder()));
                 } else {
                     builder.append(section.getText().replace("/n", "\n"));
                 }
@@ -292,6 +292,16 @@ public class MessageUtil
             ex.printStackTrace();
         }
         return ColorUtils.toColor(toPlaceholderAPIResult(sender, message));
+    }
+    
+    private static String getPlaceholderValue(Map<String, String> placeholders, String placeholder) {
+        String value = placeholders.get(placeholder);
+        if (value == null) {
+            value = placeholders.entrySet().stream()
+                .filter(entry -> placeholder.equalsIgnoreCase(entry.getKey()))
+                .map(Map.Entry::getValue).findFirst().orElse(null);
+        }
+        return value != null ? value : "";
     }
     
     public static String escape(String text) {

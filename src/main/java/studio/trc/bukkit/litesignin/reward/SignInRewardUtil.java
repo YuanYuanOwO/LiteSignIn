@@ -93,7 +93,7 @@ public abstract class SignInRewardUtil
             if (ConfigurationUtil.getConfig(ConfigurationType.CONFIG).getBoolean("Reward-Message") && 
                 (!rewardItems.isEmpty() || !signinRewardCommands.isEmpty() || !messages.isEmpty() || !broadcast.isEmpty() || !sounds.isEmpty())) {
                 Map<String, String> placeholders = MessageUtil.getDefaultPlaceholders();
-                placeholders.put("{player}", playerData.getName());
+                placeholders.put("{player}", player.getName());
                 placeholders.put("{group}", getGroup().getGroupName());
                 placeholders.put("{rewardType}", getModule().getDisplayName());
                 Stream.concat(Bukkit.getOnlinePlayers().stream(), Stream.of(Bukkit.getConsoleSender()))
